@@ -1,5 +1,9 @@
 # news-image-20261204
 
+[![make.fun](https://make.fun/badge/news-image-20261204.svg)](https://make.fun/bounty/news-image-20261204)
+[![rank](https://make.fun/badge/news-image-20261204/Lightbeteceh/news-image-20261204/rank.svg)](https://make.fun/bounty/news-image-20261204)
+[![reward](https://make.fun/badge/news-image-20261204/Lightbeteceh/news-image-20261204/reward.svg)](https://make.fun/bounty/news-image-20261204)
+
 Sum up Friday 4 December 2026's world news in one image.
 
 Entry for the make.fun bounty
