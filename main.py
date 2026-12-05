@@ -135,7 +135,7 @@ def draw_page():
     dl = font(12, True)
     d.text((mx, 96), data["dateline"], font=dl, fill=INK)
     d.text((mx, 96), data["dateline"], font=dl, fill=INK)
-    rnote = "ALL TIMES UTC  •  38 STORIES  •  VERIFIED AT 07:30 WIB"
+    rnote = "ALL TIMES UTC  •  38 STORIES  •  VERIFIED 07:30 WIB 5 DEC"
     d.text((right - text_w(rnote, dl), 96), rnote, font=dl, fill=MUTED)
     d.line([mx, 114, right, 114], fill=INK, width=1)
 
@@ -204,7 +204,26 @@ def draw_page():
             d.line([tx, y1 - 24, tx, y1 - 10], fill=(60, 60, 60), width=2)
         d.ellipse([x0 + 240, y0 + 12, x0 + 272, y0 + 44], fill=(250, 230, 140))
 
-    tiles = {"kyiv": tile_kyiv, "hormuz": tile_hormuz, "kim": tile_kim}
+    def tile_stocks(box):
+        x0, y0, x1, y1 = box
+        d.rectangle(box, fill=(24, 32, 56))
+        for gy in range(y0 + 30, y1 - 10, 28):
+            d.line([x0 + 8, gy, x1 - 8, gy], fill=(52, 64, 96), width=1)
+        for bx, bh in ((x0 + 26, 40), (x0 + 62, 58), (x0 + 98, 46),
+                       (x0 + 134, 76), (x0 + 170, 62), (x0 + 206, 96),
+                       (x0 + 242, 118)):
+            d.rectangle([bx, y1 - 26 - bh, bx + 24, y1 - 26], fill=(158, 27, 27))
+        pts = [(x0 + 30, y0 + 44), (x0 + 80, y0 + 62), (x0 + 130, y0 + 56),
+               (x0 + 180, y0 + 88), (x0 + 230, y0 + 96), (x0 + 278, y0 + 128)]
+        d.line(pts, fill=(240, 120, 30), width=4)
+        for px, py in pts:
+            d.ellipse([px - 4, py - 4, px + 4, py + 4], fill=(250, 200, 80))
+        d.polygon([(x1 - 52, y0 + 18), (x1 - 22, y0 + 18), (x1 - 37, y0 + 44)],
+                  fill=(240, 60, 40))
+        d.rectangle([x1 - 41, y0 + 18, x1 - 33, y0 + 52], fill=(240, 60, 40))
+
+    tiles = {"kyiv": tile_kyiv, "hormuz": tile_hormuz, "kim": tile_kim,
+             "stocks": tile_stocks}
 
     # ---- three lead cards ----------------------------------------------
     col_w = 312
@@ -244,7 +263,9 @@ def draw_page():
               "gaza": ((18, 90, 110), "G"), "riemann": ((90, 60, 140), "R"),
               "india": ((180, 110, 20), "I"), "quake": ((110, 80, 40), "Q"),
               "chess": ((40, 40, 40), "C"), "nvidia": ((30, 120, 60), "N"),
-              "elnino": ((220, 130, 30), "E"), "bitcoin": ((240, 150, 30), "B")}
+              "elnino": ((220, 130, 30), "E"), "bitcoin": ((240, 150, 30), "B"),
+              "kim": ((28, 96, 52), "K"), "poland": ((200, 40, 40), "P"),
+              "duterte": ((120, 40, 90), "D"), "oil": ((18, 90, 110), "O")}
     for i, card in enumerate(data["cards"]):
         col = i % 2
         row = i // 2
